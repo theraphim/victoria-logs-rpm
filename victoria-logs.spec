@@ -3,7 +3,7 @@
 
 %global forgeurl https://github.com/VictoriaMetrics/VictoriaLogs
 Name:     VictoriaLogs
-Version:  1.54.0
+Version:  1.56.0
 %forgemeta
 Release:  %autorelease
 Summary:  High-performance, cost-effective and scalable logs storage.
