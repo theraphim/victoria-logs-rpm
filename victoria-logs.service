@@ -9,8 +9,8 @@ StartLimitInterval=0
 Restart=on-failure
 RestartSec=10
 EnvironmentFile=-/etc/sysconfig/victoria-logs
-ExecStart=/usr/bin/victoria-logs -storageDataPath=/var/lib/victoria-logs -retentionPeriod=10y -enableTCP6 $VMLOGS_JOURNALD_CONFIG
-ExecStop=/bin/kill -s SIGINT $MAINPID
+ExecStart=/usr/libexec/victoria-logs/start /var/lib/victoria-logs /usr/bin/victoria-logs -storageDataPath=/var/lib/victoria-logs -retentionPeriod=10y -enableTCP6 -memory.allowedPercent=20 -retention.maxDiskUsagePercent=75 -opentelemetry.consistentPrefix $VMLOGS_JOURNALD_CONFIG $VMLOGS_EXTRA_OPTS
+TimeoutStopSec=5min
 LimitNOFILE=65536
 LimitNPROC=32000
 User=victoria-logs
@@ -30,7 +30,8 @@ ProtectHome=true
 ProtectKernelLogs=true
 ProtectKernelModules=true
 ProtectKernelTunables=true
-ProtectSystem=full
+ProtectSystem=strict
+StateDirectory=victoria-logs
 RemoveIPC=true
 RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 RestrictRealtime=true

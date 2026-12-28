@@ -1,1 +1,8 @@
 VMLOGS_JOURNALD_CONFIG='-journald.streamFields=_HOSTNAME,_RUNTIME_SCOPE,_SYSTEMD_SLICE,_SYSTEMD_UNIT'
+
+# Extra flags; they are added last, so they override the ones in the unit.
+# To cap by bytes: -retention.maxDiskUsagePercent=0 -retention.maxDiskSpaceUsageBytes=500GB
+VMLOGS_EXTRA_OPTS=
+
+# Stop accepting data when less than this much of the filesystem is free.
+MIN_FREE_PERCENT=20
