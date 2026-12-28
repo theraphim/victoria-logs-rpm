@@ -1,0 +1,4 @@
+# Uncomment to change the defaults.
+#VLAGENT_LISTEN=127.0.0.1:9429
+#VLAGENT_REMOTE_WRITE_URL=http://127.0.0.1:9428/insert/native
+#VLAGENT_EXTRA_OPTS=

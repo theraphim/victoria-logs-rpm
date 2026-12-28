@@ -1,0 +1,40 @@
+[Unit]
+Description=VictoriaLogs log forwarding agent
+After=network.target
+
+[Service]
+Type=simple
+Restart=on-failure
+RestartSec=10
+Environment=VLAGENT_LISTEN=127.0.0.1:9429
+Environment=VLAGENT_REMOTE_WRITE_URL=http://127.0.0.1:9428/insert/native
+EnvironmentFile=-/etc/sysconfig/vlagent
+ExecStart=/usr/bin/vlagent -enableTCP6 -memory.allowedPercent=20 -httpListenAddr=${VLAGENT_LISTEN} -remoteWrite.url=${VLAGENT_REMOTE_WRITE_URL} -tmpDataPath=/var/lib/vlagent -remoteWrite.maxDiskUsagePerURL=1GB -journald.streamFields=_HOSTNAME,_RUNTIME_SCOPE,_SYSTEMD_SLICE,_SYSTEMD_UNIT $VLAGENT_EXTRA_OPTS
+TimeoutStopSec=5min
+LimitNOFILE=65536
+User=vlagent
+Group=vlagent
+
+CapabilityBoundingSet=~CAP_BLOCK_SUSPEND CAP_BPF CAP_CHOWN CAP_MKNOD CAP_NET_RAW CAP_PERFMON CAP_SYS_BOOT CAP_SYS_CHROOT CAP_SYS_MODULE CAP_SYS_NICE CAP_SYS_PACCT CAP_SYS_PTRACE CAP_SYS_TIME CAP_SYS_TTY_CONFIG CAP_SYSLOG CAP_WAKE_ALARM
+CapabilityBoundingSet=~CAP_SYS_ADMIN CAP_NET_ADMIN CAP_SETGID CAP_SETUID CAP_SETPCAP
+LockPersonality=true
+MemoryDenyWriteExecute=true
+NoNewPrivileges=true
+PrivateDevices=true
+PrivateTmp=true
+PrivateUsers=true
+ProtectClock=true
+ProtectControlGroups=true
+ProtectHome=true
+ProtectKernelLogs=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectSystem=strict
+StateDirectory=vlagent
+RemoveIPC=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictRealtime=true
+SystemCallFilter=~@aio:EPERM @chown:EPERM @clock:EPERM @cpu-emulation:EPERM @debug:EPERM @ipc:EPERM @keyring:EPERM @memlock:EPERM @module:EPERM @mount:EPERM @obsolete:EPERM @pkey:EPERM @privileged:EPERM @raw-io:EPERM @reboot:EPERM @resources:EPERM @sandbox:EPERM @setuid:EPERM @swap:EPERM @timer:EPERM
+
+[Install]
+WantedBy=multi-user.target
