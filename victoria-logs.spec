@@ -7,14 +7,16 @@ Version:  1.56.0
 %forgemeta
 Release:  %autorelease
 Summary:  High-performance, cost-effective and scalable logs storage.
-License:  Proprietary
+License:  Apache-2.0
 URL:      https://victoriametrics.com/
 Source:  %{forgesource}
 Source100: victoria-logs.service
 Source200: victoria-logs.sysusers
 Source300: victoria-logs.sysconfig
+BuildRequires:  gcc
+BuildRequires:  golang
+BuildRequires:  make
 BuildRequires:  systemd-rpm-macros
-%{?sysusers_requires_compat}
 
 %description
 High-performance, cost-effective and scalable logs storage.
@@ -24,9 +26,6 @@ High-performance, cost-effective and scalable logs storage.
 
 %build
 make BUILDINFO_TAG=%{version} victoria-logs vlogscli vlagent
-
-%pre
-%sysusers_create_compat %{SOURCE200}
 
 %post
 %systemd_post victoria-logs.service
@@ -56,8 +55,8 @@ make BUILDINFO_TAG=%{version} victoria-logs vlogscli vlagent
 %dir %attr(-,victoria-logs,victoria-logs) %{_sharedstatedir}/victoria-logs
 %config(noreplace) %{_sysconfdir}/sysconfig/victoria-logs
 
-%license 
-%doc 
+%license LICENSE
+%doc README.md
 
 %changelog
 %autochangelog
