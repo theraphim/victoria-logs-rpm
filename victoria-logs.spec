@@ -13,7 +13,6 @@ Source:  %{forgesource}
 Source100: victoria-logs.service
 Source200: victoria-logs.sysusers
 Source300: victoria-logs.sysconfig
-Source500: victoria-logs-start.sh
 Source600: vlagent.service
 Source601: vlagent.sysconfig
 BuildRequires:  gcc
@@ -41,7 +40,6 @@ make BUILDINFO_TAG=%{version} victoria-logs vlogscli vlagent
 
 %install
 %{__install} -m 0644 -v -D -t %{buildroot}%{_unitdir} %{SOURCE100}
-%{__install} -p -D -m 0755 %{SOURCE500} %{buildroot}%{_libexecdir}/victoria-logs/start
 
 %{__install} -m 0755 -v -D -t %{buildroot}%{_bindir} bin/victoria-logs bin/vlogscli bin/vlagent
 %{__install} -p -D -m 0644 %{SOURCE200} %{buildroot}%{_sysusersdir}/victoria-logs.conf
@@ -59,7 +57,6 @@ make BUILDINFO_TAG=%{version} victoria-logs vlogscli vlagent
 %dir %attr(-,vlagent,vlagent) %{_sharedstatedir}/vlagent
 %{_sysusersdir}/victoria-logs.conf
 %{_unitdir}/victoria-logs.service
-%{_libexecdir}/victoria-logs/
 %{_bindir}/victoria-logs
 %{_bindir}/vlogscli
 %{_bindir}/vlagent

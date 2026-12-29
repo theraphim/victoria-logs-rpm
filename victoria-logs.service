@@ -8,8 +8,9 @@ StartLimitBurst=5
 StartLimitInterval=0
 Restart=on-failure
 RestartSec=10
+Environment=VMLOGS_MIN_FREE_DISK=10GB
 EnvironmentFile=-/etc/sysconfig/victoria-logs
-ExecStart=/usr/libexec/victoria-logs/start /var/lib/victoria-logs /usr/bin/victoria-logs -storageDataPath=/var/lib/victoria-logs -retentionPeriod=10y -enableTCP6 -memory.allowedPercent=20 -retention.maxDiskUsagePercent=75 -opentelemetry.consistentPrefix $VMLOGS_JOURNALD_CONFIG $VMLOGS_EXTRA_OPTS
+ExecStart=/usr/bin/victoria-logs -storageDataPath=/var/lib/victoria-logs -retentionPeriod=10y -enableTCP6 -memory.allowedPercent=20 -retention.maxDiskUsagePercent=80 -opentelemetry.consistentPrefix $VMLOGS_JOURNALD_CONFIG -storage.minFreeDiskSpaceBytes=${VMLOGS_MIN_FREE_DISK} $VMLOGS_EXTRA_OPTS
 TimeoutStopSec=5min
 LimitNOFILE=65536
 LimitNPROC=32000
